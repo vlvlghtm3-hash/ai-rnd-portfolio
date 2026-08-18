@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExperimentArchitecture from "../../components/ExperimentArchitecture.astro";
+import PlanTimeline from "../../components/PlanTimeline.astro";
+import JudgmentGap from "../../components/JudgmentGap.astro";
+
+export async function getStaticPaths() {
+  return (await getCollection("cases")).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const fields = [
+  ["업무 맥락", entry.data.context],
+  ["도메인 기반", entry.data.domainKnowledge],
+  ["발견한 병목", entry.data.bottleneck],
+  ["최초 가설", entry.data.initialHypothesis],
+  ["Plan Mode의 발견", entry.data.planDiscovery],
+  ["Superpowers 이후 변화", entry.data.superpowersChange],
+  ["사람이 내린 판단", entry.data.humanJudgment],
+  ["구현 결과", entry.data.outcome],
+  ["한계", entry.data.limitation],
+  ["배운 점", entry.data.learning],
+];
+---
+<BaseLayout title={`${entry.data.title} | 프로젝트`} description={entry.data.summary}>
+  <article>
+    <header class="case-hero shell">
+      <div class="card-meta"><span>{entry.data.status}</span><span>{entry.data.year}</span></div>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.summary}</p>
+      <ul class="tags">{entry.data.tags.map((tag: string) => <li>{tag}</li>)}</ul>
+    </header>
+    <section class="case-facts shell" aria-label="사례 핵심 정보">
+      {fields.map(([label, value], index) => (
+        <div class="fact-row"><span>{String(index + 1).padStart(2, "0")}</span><h2>{label}</h2><p>{value}</p></div>
+      ))}
+    </section>
+    <section class="shell case-visuals">
+      {entry.id === "experiment-lab" ? <><ExperimentArchitecture /><PlanTimeline /></> : <JudgmentGap />}
+    </section>
+    <section class="prose shell"><Content /></section>
+  </article>
+</BaseLayout>

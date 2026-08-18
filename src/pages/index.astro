@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseCard from "../components/CaseCard.astro";
+import DecisionFlow from "../components/DecisionFlow.astro";
+import CapabilityMap from "../components/CapabilityMap.astro";
+import CaseComparison from "../components/CaseComparison.astro";
+
+const cases = (await getCollection("cases")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout>
+  <section class="hero shell">
+    <p class="eyebrow">R&D 도메인 전문성 × AI 업무 흐름</p>
+    <h1>AI가 답을 만드는 시대에도,<br /><em>무엇이 올바른지 판단하는 힘</em>은 남습니다.</h1>
+    <p class="hero-copy">
+      도메인 전문성으로 문제의 본질과 병목을 찾고, Plan Mode·Superpowers·에이전트로 업무를 재설계하며,
+      실제 자료와 테스트로 결과를 검증합니다.
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href={`${import.meta.env.BASE_URL}projects`}>프로젝트 보기</a>
+      <a class="button secondary" href={`${import.meta.env.BASE_URL}reflection`}>배운 점 읽기</a>
+    </div>
+  </section>
+
+  <section class="thesis-band">
+    <div class="shell thesis-grid">
+      <p class="section-index">01 / 관점</p>
+      <div>
+        <h2>자동화의 성능은 도구보다<br />업무를 이해하는 깊이에서 시작됩니다.</h2>
+        <p>어디에서 병목이 생기고, 무엇이 반복 가능하며, 어떤 판단은 사람이 유지해야 하는지 알아야 AI가 실제 업무 성과로 이어집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading">
+      <p class="section-index">02 / 접근 방식</p>
+      <h2>문제 정의에서 검증까지</h2>
+    </div>
+    <DecisionFlow />
+    <CapabilityMap />
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading split">
+      <div><p class="section-index">03 / 사례</p><h2>성공과 한계를 함께 기록합니다.</h2></div>
+      <p>완성된 결과뿐 아니라 기획이 바뀐 이유, 사람이 내린 판단, 실패에서 드러난 조건을 공개합니다.</p>
+    </div>
+    <div class="case-grid">
+      {cases.map((entry, index) => <CaseCard entry={entry} featured={index === 0} />)}
+    </div>
+    <CaseComparison />
+  </section>
+
+  <section class="closing shell">
+    <p class="eyebrow">핵심 역량</p>
+    <blockquote>“AI를 잘 쓰는 능력은 더 많은 기능을 만드는 것이 아니라, 필요한 기능과 올바른 결과를 구분하는 능력이다.”</blockquote>
+  </section>
+</BaseLayout>

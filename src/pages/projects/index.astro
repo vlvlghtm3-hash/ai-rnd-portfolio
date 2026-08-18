@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseCard from "../../components/CaseCard.astro";
+const cases = (await getCollection("cases")).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="프로젝트 | AI × R&D 업무혁신">
+  <section class="page-hero shell">
+    <p class="eyebrow">사례 연구</p>
+    <h1>결과보다<br /><em>판단의 과정</em>을 보여줍니다.</h1>
+    <p>같은 AI 도구를 사용해도 도메인 이해와 검증 기준에 따라 결과가 어떻게 달라지는지 두 사례로 기록했습니다.</p>
+  </section>
+  <section class="shell section case-grid">
+    {cases.map((entry, index) => <CaseCard entry={entry} featured={index === 0} />)}
+  </section>
+</BaseLayout>
